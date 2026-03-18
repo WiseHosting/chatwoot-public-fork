@@ -274,7 +274,7 @@ export const SDK_CSS = `
 
 @media only screen and (min-width: 667px) {
   .woot-widget-holder {
-    border-radius: 16px;
+    border-radius: 0;
     bottom: 118px;
     height: calc(90% - 78px - 20px);
     max-height: 640px !important;

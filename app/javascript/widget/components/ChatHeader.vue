@@ -25,36 +25,37 @@ const onBackButtonClick = () => {
 </script>
 
 <template>
-  <header class="flex justify-between w-full p-5 bg-n-background gap-2">
-    <div class="flex items-center">
+  <header
+    class="flex items-center justify-between w-full gap-3 px-4 py-4 border-b border-[#c5cbd3] bg-white"
+  >
+    <div class="flex items-center min-w-0">
       <button
         v-if="showBackButton"
-        class="px-2 ltr:-ml-3 rtl:-mr-3"
+        class="flex items-center justify-center w-6 h-6 ltr:-ml-1 rtl:-mr-1 ltr:mr-2 rtl:ml-2 text-[#073e91]"
         @click="onBackButtonClick"
       >
-        <FluentIcon icon="chevron-left" size="24" class="text-n-slate-12" />
+        <FluentIcon icon="chevron-left" size="20" />
       </button>
       <img
         v-if="avatarUrl"
-        class="w-8 h-8 ltr:mr-3 rtl:ml-3 rounded-full"
+        class="w-10 h-10 ltr:mr-2 rtl:ml-2 border border-[#00b8ff] object-cover"
         :src="avatarUrl"
         alt="avatar"
       />
-      <div class="flex flex-col gap-1">
+      <div class="flex flex-col min-w-0 gap-0.5">
         <div
-          class="flex items-center text-base font-medium leading-4 text-n-slate-12"
+          class="flex items-center text-[16px] font-bold leading-6 text-[#073e91] min-w-0"
         >
-          <span v-dompurify-html="title" class="ltr:mr-1 rtl:ml-1" />
+          <span v-dompurify-html="title" class="truncate ltr:mr-1 rtl:ml-1" />
           <div
-            :class="`h-2 w-2 rounded-full
-              ${isOnline ? 'bg-n-teal-10' : 'hidden'}`"
+            :class="`h-1.5 w-1.5 rounded-full ${isOnline ? 'bg-[#00b8ff]' : 'hidden'}`"
           />
         </div>
         <AvailabilityContainer
           :agents="availableAgents"
           :show-header="false"
           :show-avatars="false"
-          text-classes="text-xs leading-3"
+          text-classes="text-[14px] leading-5 text-[#6b83af]"
         />
       </div>
     </div>

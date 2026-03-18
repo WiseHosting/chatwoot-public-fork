@@ -47,6 +47,38 @@ export default {
     hasWidgetOptions() {
       return this.showPopoutButton || this.conversationStatus === 'open';
     },
+    primaryAction() {
+      if (
+        this.canLeaveConversation &&
+        this.canUserEndConversation &&
+        this.hasEndConversationEnabled &&
+        this.showEndConversationButton
+      ) {
+        return {
+          icon: 'sign-out',
+          title: this.$t('END_CONVERSATION'),
+          handler: this.resolveConversation,
+        };
+      }
+
+      if (this.isIframe || this.isRNWebView) {
+        return {
+          icon: 'dismiss',
+          title: this.$t('CLOSE'),
+          handler: this.closeWindow,
+        };
+      }
+
+      if (this.showPopoutButton) {
+        return {
+          icon: 'open',
+          title: this.$t('OPEN_IN_NEW_WINDOW'),
+          handler: this.popoutWindow,
+        };
+      }
+
+      return null;
+    },
   },
   methods: {
     popoutWindow() {
@@ -79,35 +111,16 @@ export default {
 
 <!-- eslint-disable-next-line vue/no-root-v-if -->
 <template>
-  <div v-if="showHeaderActions" class="actions flex items-center gap-3">
+  <div
+    v-if="showHeaderActions && primaryAction"
+    class="actions flex items-center"
+  >
     <button
-      v-if="
-        canLeaveConversation &&
-        canUserEndConversation &&
-        hasEndConversationEnabled &&
-        showEndConversationButton
-      "
-      class="button transparent compact"
-      :title="$t('END_CONVERSATION')"
-      @click="resolveConversation"
+      class="flex items-center justify-center w-6 h-6 text-[#073e91]"
+      :title="primaryAction.title"
+      @click="primaryAction.handler"
     >
-      <FluentIcon icon="sign-out" size="22" class="text-n-slate-12" />
-    </button>
-    <button
-      v-if="showPopoutButton"
-      class="button transparent compact new-window--button"
-      @click="popoutWindow"
-    >
-      <FluentIcon icon="open" size="22" class="text-n-slate-12" />
-    </button>
-    <button
-      class="button transparent compact close-button"
-      :class="{
-        'rn-close-button': isRNWebView,
-      }"
-      @click="closeWindow"
-    >
-      <FluentIcon icon="dismiss" size="24" class="text-n-slate-12" />
+      <FluentIcon :icon="primaryAction.icon" size="20" />
     </button>
   </div>
 </template>

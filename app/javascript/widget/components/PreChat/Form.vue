@@ -1,8 +1,6 @@
 <script>
-import CustomButton from 'shared/components/Button.vue';
 import Spinner from 'shared/components/Spinner.vue';
 import { mapGetters } from 'vuex';
-import { getContrastingTextColor } from '@chatwoot/utils';
 import { isEmptyObject } from 'widget/helpers/utils';
 import { getRegexp } from 'shared/helpers/Validators';
 import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
@@ -12,7 +10,6 @@ import PhoneInput from 'widget/components/Form/PhoneInput.vue';
 
 export default {
   components: {
-    CustomButton,
     Spinner,
     FormKit,
   },
@@ -47,7 +44,6 @@ export default {
   },
   computed: {
     ...mapGetters({
-      widgetColor: 'appConfig/getWidgetColor',
       isCreating: 'conversation/getIsCreating',
       isConversationRouting: 'appConfig/getIsUpdatingRoute',
       activeCampaign: 'campaign/getActiveCampaign',
@@ -55,9 +51,6 @@ export default {
     }),
     isCreatingConversation() {
       return this.isCreating || this.isConversationRouting;
-    },
-    textColor() {
-      return getContrastingTextColor(this.widgetColor);
     },
     hasActiveCampaign() {
       return !isEmptyObject(this.activeCampaign);
@@ -252,7 +245,7 @@ export default {
   <FormKit
     v-model="formValues"
     type="form"
-    form-class="flex flex-col flex-1 w-full p-6 overflow-y-auto"
+    form-class="flex flex-col flex-1 w-full px-4 pt-8 pb-4 overflow-y-auto bg-[#f6f7f8]"
     :incomplete-message="false"
     :submit-attrs="{
       inputClass: 'hidden',
@@ -263,7 +256,7 @@ export default {
     <div
       v-if="shouldShowHeaderMessage"
       v-dompurify-html="formatMessage(headerMessage, false)"
-      class="mb-4 text-base leading-5 text-n-slate-12 [&>p>.link]:text-n-blue-11 [&>p>.link]:hover:underline"
+      class="mb-5 text-[14px] leading-5 text-[#022154] [&>p>.link]:text-[#073e91] [&>p>.link]:hover:underline"
     />
     <!-- Why do the v-bind shenanigan? Because Formkit API is really bad.
     If we just pass the options as is even with null or undefined or false,
@@ -283,7 +276,9 @@ export default {
             }
           : undefined
       "
-      :label-class="context => `text-sm font-medium ${labelClass(context)}`"
+      :label-class="
+        context => `text-[14px] font-semibold leading-5 ${labelClass(context)}`
+      "
       :input-class="context => inputClass(context)"
       :validation-messages="{
         startsWithPlus: $t(
@@ -302,7 +297,9 @@ export default {
       v-if="!hasActiveCampaign"
       name="message"
       type="textarea"
-      :label-class="context => `text-sm font-medium ${labelClass(context)}`"
+      :label-class="
+        context => `text-[14px] font-semibold leading-5 ${labelClass(context)}`
+      "
       :input-class="context => inputClass(context)"
       :label="$t('PRE_CHAT_FORM.FIELDS.MESSAGE.LABEL')"
       :placeholder="$t('PRE_CHAT_FORM.FIELDS.MESSAGE.PLACEHOLDER')"
@@ -312,22 +309,20 @@ export default {
       }"
     />
 
-    <CustomButton
-      class="mt-3 mb-5 font-medium flex items-center justify-center gap-2"
-      block
-      :bg-color="widgetColor"
-      :text-color="textColor"
+    <button
+      type="submit"
+      class="flex items-center justify-center w-full h-[52px] mt-5 mb-5 gap-2 text-[16px] font-semibold text-[#074294] bg-[radial-gradient(circle_at_50%_80%,#00b8ff_0%,#098ff2_60%,#1266e5_100%)] shadow-[0_7px_0_0_#074294] disabled:opacity-50"
       :disabled="isCreatingConversation"
     >
       <Spinner v-if="isCreatingConversation" class="p-0" />
       {{ $t('START_CONVERSATION') }}
-    </CustomButton>
+    </button>
   </FormKit>
 </template>
 
 <style lang="scss">
 .formkit-outer {
-  @apply mt-2;
+  @apply mt-0 mb-5;
 
   .formkit-inner {
     input.error,
@@ -336,9 +331,23 @@ export default {
       @apply outline-n-ruby-8 dark:outline-n-ruby-8 hover:outline-n-ruby-9 dark:hover:outline-n-ruby-9 focus:outline-n-ruby-9 dark:focus:outline-n-ruby-9;
     }
 
+    input:not([type='checkbox']),
+    textarea,
+    select {
+      @apply mt-0 rounded-none border border-[#d6dae0] bg-white px-3 py-3 text-base leading-6 text-[#01022a] shadow-none outline-none;
+    }
+
     input[type='checkbox'] {
       @apply size-4 outline-none;
     }
+  }
+}
+
+.formkit-inner {
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b83af;
+    font-style: italic;
   }
 }
 

@@ -128,10 +128,9 @@ export default {
 
 <template>
   <div
-    class="items-center flex ltr:pl-3 rtl:pr-3 ltr:pr-2 rtl:pl-2 rounded-[7px] transition-all duration-200 bg-n-background !shadow-[0_0_0_1px,0_0_2px_3px]"
+    class="items-center flex px-3 transition-all duration-200 bg-white border border-[#d6dae0]"
     :class="{
-      '!shadow-[var(--widget-color,#2781f6)]': isFocused,
-      '!shadow-n-strong dark:!shadow-n-strong': !isFocused,
+      'border-[var(--widget-color,#00b8ff)]': isFocused,
     }"
     @keydown.esc="hideEmojiPicker"
   >
@@ -148,15 +147,15 @@ export default {
       @focus="onFocus"
       @blur="onBlur"
     />
-    <div class="flex items-center ltr:pl-2 rtl:pr-2">
+    <div class="flex items-center gap-1 ltr:pl-2 rtl:pr-2">
       <ChatAttachmentButton
         v-if="showAttachment"
-        class="text-n-slate-12"
+        class="text-[#6b83af]"
         :on-attach="onSendAttachment"
       />
       <button
         v-if="shouldShowEmojiPicker && hasEmojiPickerEnabled"
-        class="flex items-center justify-center min-h-8 min-w-8"
+        class="flex items-center justify-center min-h-8 min-w-8 text-[#6b83af]"
         :aria-label="$t('EMOJI.ARIA_LABEL')"
         @click="toggleEmojiPicker"
       >
@@ -190,6 +189,6 @@ export default {
 }
 
 .user-message-input {
-  @apply border-none outline-none w-full placeholder:text-n-slate-10 resize-none h-8 min-h-8 max-h-60 py-1 px-0 my-2 bg-n-background text-n-slate-12 transition-all duration-200;
+  @apply border-none outline-none w-full placeholder:text-[#6b83af] resize-none min-h-8 max-h-60 py-3 px-0 my-0 bg-white text-[#01022a] text-base leading-6 transition-all duration-200;
 }
 </style>

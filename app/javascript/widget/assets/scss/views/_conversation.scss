@@ -50,10 +50,6 @@
   .agent-message-wrap {
     + .agent-message-wrap {
       @apply mt-0.5;
-
-      .agent-message .chat-bubble {
-        @apply ltr:rounded-tl-[0.25rem] rtl:rounded-tr-[0.25rem];
-      }
     }
 
     + .user-message-wrap {
@@ -62,10 +58,6 @@
 
     &.has-response + .user-message-wrap {
       @apply mt-0.5;
-
-      .chat-bubble {
-        @apply ltr:rounded-tr-[0.25rem] rtl:rounded-tl-[0.25rem];
-      }
     }
 
     &.has-response + .agent-message-wrap {
@@ -106,10 +98,6 @@
   .user-message-wrap {
     + .user-message-wrap {
       @apply mt-0.5;
-
-      .user-message .chat-bubble {
-        @apply ltr:rounded-tr-[0.25rem] rtl:rounded-tl-[0.25rem];
-      }
     }
 
     + .agent-message-wrap {
@@ -135,16 +123,6 @@
     .chat-bubble {
       @apply border border-solid border-n-slate-5 dark:border-n-slate-11/50 text-n-black;
     }
-
-    + .chat-bubble-wrap {
-      .chat-bubble {
-        @apply ltr:rounded-tl-[0.25rem] rtl:rounded-tr-[0.25rem];
-      }
-    }
-
-    &:last-child .chat-bubble {
-      @apply ltr:rounded-bl-[1.25rem] rtl:rounded-br-[1.25rem];
-    }
   }
 }
 
@@ -152,19 +130,6 @@
   @apply ltr:text-right rtl:text-left overflow-hidden;
 
   .chat-bubble-wrap {
-    .chat-bubble {
-      @apply ltr:rounded-br-[0.25rem] rtl:rounded-bl-[0.25rem] rounded-[1.25rem];
-    }
-
-    + .chat-bubble-wrap {
-      .chat-bubble {
-        @apply ltr:rounded-tr-[0.25rem] rtl:rounded-tl-[0.25rem];
-      }
-    }
-
-    &:last-child .chat-bubble {
-      @apply ltr:rounded-br-[1.25rem] rtl:rounded-bl-[1.25rem];
-    }
   }
 
   .close-unread-wrap {
@@ -173,7 +138,9 @@
 }
 
 .chat-bubble {
-  @apply shadow-[0_0.25rem_6px_rgba(50,50,93,0.08),0_1px_3px_rgba(0,0,0,0.05)] rounded-[1.25rem] inline-block text-sm leading-[1.5] max-w-full ltr:text-left rtl:text-right py-3 px-4 text-white;
+  @apply shadow-[0_4px_6px_rgba(7,62,145,0.1)] inline-block text-[14px] leading-5 max-w-full ltr:text-left rtl:text-right py-3 px-4 text-white;
+
+  border-radius: 0;
 
   word-break: break-word;
 
@@ -191,15 +158,13 @@
   }
 
   &.user {
-    @apply ltr:rounded-br-[0.25rem] rtl:rounded-bl-[0.25rem];
-
     > a {
       @apply text-white;
     }
   }
 
   &.agent {
-    @apply ltr:rounded-bl-[0.25rem] rtl:rounded-br-[0.25rem] text-n-slate-12;
+    @apply text-n-slate-12;
 
     .link {
       @apply text-n-brand;

@@ -1,9 +1,7 @@
 <script setup>
-import HeaderActions from './HeaderActions.vue';
-import { computed } from 'vue';
 import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
 
-const props = defineProps({
+defineProps({
   avatarUrl: {
     type: String,
     default: '',
@@ -16,42 +14,28 @@ const props = defineProps({
     type: String,
     default: '',
   },
-  showPopoutButton: {
-    type: Boolean,
-    default: false,
-  },
 });
 
 const { formatMessage } = useMessageFormatter();
-
-const containerClasses = computed(() => [
-  props.avatarUrl ? 'justify-between' : 'justify-end',
-]);
 </script>
 
 <template>
-  <header
-    class="header-expanded pt-6 pb-4 px-5 relative box-border w-full bg-transparent"
-  >
-    <div class="flex items-start" :class="containerClasses">
+  <header class="px-4 pt-4 pb-4 border-b border-[#c5cbd3] bg-[#f6f7f8]">
+    <div class="flex items-start justify-start">
       <img
         v-if="avatarUrl"
-        class="h-12 rounded-full"
+        class="h-12 w-12 border border-[#00b8ff] object-cover"
         :src="avatarUrl"
         alt="Avatar"
-      />
-      <HeaderActions
-        :show-popout-button="showPopoutButton"
-        :show-end-conversation-button="false"
       />
     </div>
     <h2
       v-dompurify-html="introHeading"
-      class="mt-4 text-2xl mb-1.5 font-medium text-n-slate-12 line-clamp-4"
+      class="mt-5 text-[24px] leading-8 font-bold text-[#073e91] line-clamp-3"
     />
     <p
       v-dompurify-html="formatMessage(introBody)"
-      class="text-lg leading-normal text-n-slate-11 [&_a]:underline line-clamp-6"
+      class="mt-1 text-[18px] leading-6 text-[#6b83af] [&_a]:underline line-clamp-3"
     />
   </header>
 </template>
