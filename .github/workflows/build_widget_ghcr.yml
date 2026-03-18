@@ -1,0 +1,126 @@
+name: Build widget image to GHCR
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_prefix:
+        description: Docker tag prefix
+        required: true
+        default: widget-main
+      push_latest:
+        description: Also update the latest tag for this prefix
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  DOCKER_REPO: ghcr.io/wisehosting/chatwoot
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux/amd64
+            runner: ubuntu-latest
+          - platform: linux/arm64
+            runner: ubuntu-22.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare
+        run: |
+          platform=${{ matrix.platform }}
+          echo "PLATFORM_PAIR=${platform//\//-}" >> "$GITHUB_ENV"
+          echo "SHORT_SHA=${GITHUB_SHA::9}" >> "$GITHUB_ENV"
+          echo "TAG_PREFIX=${{ inputs.tag_prefix }}" >> "$GITHUB_ENV"
+
+      - name: Set Chatwoot edition
+        run: |
+          echo -en '\nENV CW_EDITION="ee"' >> docker/Dockerfile
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push by digest
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          platforms: ${{ matrix.platform }}
+          build-args: |
+            RAILS_ENV=production
+            BUNDLE_WITHOUT=development:test
+          outputs: type=image,name=${{ env.DOCKER_REPO }},push-by-digest=true,name-canonical=true,push=true
+
+      - name: Export digest
+        run: |
+          mkdir -p "${{ runner.temp }}/digests"
+          digest="${{ steps.build.outputs.digest }}"
+          touch "${{ runner.temp }}/digests/${digest#sha256:}"
+
+      - name: Upload digest
+        uses: actions/upload-artifact@v4
+        with:
+          name: digests-${{ env.PLATFORM_PAIR }}
+          path: ${{ runner.temp }}/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  merge:
+    runs-on: ubuntu-latest
+    needs:
+      - build
+    steps:
+      - name: Download digests
+        uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/digests
+          pattern: digests-*
+          merge-multiple: true
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Create manifest list and push
+        working-directory: ${{ runner.temp }}/digests
+        run: |
+          TAG_SHA="${DOCKER_REPO}:${{ inputs.tag_prefix }}-${GITHUB_SHA::9}"
+          TAG_LATEST="${DOCKER_REPO}:${{ inputs.tag_prefix }}-latest"
+
+          docker buildx imagetools create -t "$TAG_SHA" \
+            $(printf '${{ env.DOCKER_REPO }}@sha256:%s ' *)
+
+          if [ "${{ inputs.push_latest }}" = "true" ]; then
+            docker buildx imagetools create -t "$TAG_LATEST" \
+              $(printf '${{ env.DOCKER_REPO }}@sha256:%s ' *)
+          fi
+
+      - name: Inspect image
+        run: |
+          docker buildx imagetools inspect "${DOCKER_REPO}:${{ inputs.tag_prefix }}-${GITHUB_SHA::9}"
