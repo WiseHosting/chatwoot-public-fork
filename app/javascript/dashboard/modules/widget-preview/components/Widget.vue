@@ -10,6 +10,10 @@ import Code from 'dashboard/components/Code.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import { useBranding } from 'shared/composables/useBranding';
 import { useMapGetter } from 'dashboard/composables/store';
+import {
+  WIDGET_LAUNCHER_CLOSE_ICON,
+  WIDGET_LAUNCHER_OPEN_ICON,
+} from 'shared/constants/widgetLauncherIcons';
 
 const props = defineProps({
   welcomeHeading: {
@@ -131,6 +135,14 @@ const isBubbleExpanded = computed(
   () => !isWidgetVisible.value && props.widgetBubbleType === 'expanded_bubble'
 );
 
+const usesCustomLauncher = computed(
+  () => isWidgetVisible.value || props.widgetBubbleType === 'standard'
+);
+
+const currentLauncherIcon = computed(() =>
+  isWidgetVisible.value ? WIDGET_LAUNCHER_CLOSE_ICON : WIDGET_LAUNCHER_OPEN_ICON
+);
+
 const getWidgetBubbleLauncherTitle = computed(() =>
   isWidgetVisible.value || props.widgetBubbleType === 'standard'
     ? ' '
@@ -204,32 +216,36 @@ const handleToggleWidget = () => {
 
         <div class="flex w-[320px]" :style="getBubblePositionStyle">
           <button
-            class="relative flex items-center justify-center rounded-full cursor-pointer"
-            :style="{ background: props.color }"
-            :class="
-              isBubbleExpanded
-                ? 'w-auto font-medium text-base text-white dark:text-white h-12 px-4'
-                : 'w-16 h-16'
-            "
+            class="relative flex items-center justify-center cursor-pointer overflow-visible"
+            :class="[
+              usesCustomLauncher
+                ? 'h-[78px] w-[78px]'
+                : isBubbleExpanded
+                  ? 'rounded-full w-auto font-medium text-base text-white dark:text-white h-12 px-4'
+                  : 'rounded-full w-16 h-16',
+            ]"
+            :style="usesCustomLauncher ? {} : { background: props.color }"
             @click="handleToggleWidget"
           >
             <img
-              v-if="!isWidgetVisible"
+              v-if="usesCustomLauncher"
+              :src="currentLauncherIcon"
+              alt=""
+              draggable="false"
+              class="h-[78px] w-[78px] mx-auto select-none"
+            />
+            <img
+              v-else
               src="~dashboard/assets/images/bubble-logo.svg"
               alt=""
               draggable="false"
               class="w-6 h-6 mx-auto"
             />
-            <div v-if="isBubbleExpanded" class="ltr:pl-2.5 rtl:pr-2.5">
+            <div
+              v-if="!usesCustomLauncher && isBubbleExpanded"
+              class="ltr:pl-2.5 rtl:pr-2.5"
+            >
               {{ getWidgetBubbleLauncherTitle }}
-            </div>
-            <div v-if="isWidgetVisible" class="relative">
-              <div
-                class="absolute w-0.5 h-8 rotate-45 -translate-y-1/2 bg-white"
-              />
-              <div
-                class="absolute w-0.5 h-8 -rotate-45 -translate-y-1/2 bg-white"
-              />
             </div>
           </button>
         </div>

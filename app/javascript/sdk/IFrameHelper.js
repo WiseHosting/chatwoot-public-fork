@@ -10,6 +10,7 @@ import {
   widgetHolder,
   createBubbleHolder,
   createBubbleIcon,
+  createCloseBubbleIcon,
   bubbleSVG,
   chatBubble,
   closeBubble,
@@ -326,10 +327,14 @@ export const IFrameHelper = {
       target: chatBubble,
     });
 
-    addClasses(closeBubble, closeBtnClassName);
+    createCloseBubbleIcon({
+      className: closeBtnClassName,
+      target: closeBubble,
+    });
 
-    chatIcon.style.background = widgetColor;
-    closeBubble.style.background = widgetColor;
+    if (!chatIcon.classList.contains('woot-widget-bubble--custom-launcher')) {
+      chatIcon.style.background = widgetColor;
+    }
 
     bubbleHolder.appendChild(chatIcon);
     bubbleHolder.appendChild(closeBubble);

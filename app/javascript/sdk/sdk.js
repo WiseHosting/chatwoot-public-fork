@@ -33,7 +33,7 @@ export const SDK_CSS = `
   border-radius: 0 !important;
   min-height: 80px !important;
   height: auto;
-  bottom: 94px;
+  bottom: 108px;
   box-shadow: none !important;
   border: 0;
 }
@@ -59,7 +59,7 @@ export const SDK_CSS = `
 }
 
 .woot-widget-holder.woot-widget-holder--flat {
-  bottom: 90px;
+  bottom: 118px;
 }
 
 .woot-widget-bubble.woot-widget-bubble--flat {
@@ -69,12 +69,6 @@ export const SDK_CSS = `
 
 .woot-widget-bubble.woot-widget-bubble--flat svg {
   margin: 16px;
-}
-
-.woot-widget-bubble.woot-widget-bubble--flat.woot--close::before,
-.woot-widget-bubble.woot-widget-bubble--flat.woot--close::after {
-  left: 28px;
-  top: 16px;
 }
 
 .woot-widget-bubble.unread-notification::after {
@@ -133,11 +127,34 @@ export const SDK_CSS = `
   box-shadow: 0 8px 32px rgba(0, 0, 0, .4) !important;
 }
 
+.woot-widget-bubble.woot-widget-bubble--custom-launcher {
+  background: transparent !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  height: 78px;
+  overflow: visible;
+  width: 78px;
+}
+
+.woot-widget-bubble.woot-widget-bubble--custom-launcher:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, .28));
+}
+
 .woot-widget-bubble svg {
   all: revert;
   height: 24px;
   margin: 20px;
   width: 24px;
+}
+
+.woot-widget-bubble.woot-widget-bubble--custom-launcher img {
+  display: block;
+  height: 78px;
+  pointer-events: none;
+  user-select: none;
+  width: 78px;
 }
 
 .woot-widget-bubble.woot-widget-bubble-color--lighter path{
@@ -155,29 +172,6 @@ export const SDK_CSS = `
 
 .woot--close:hover {
   opacity: 1;
-}
-
-.woot--close::before, .woot--close::after {
-  background-color: #fff;
-  content: ' ';
-  display: inline;
-  height: 24px;
-  left: 32px;
-  position: absolute;
-  top: 20px;
-  width: 2px;
-}
-
-.woot-widget-bubble-color--lighter.woot--close::before, .woot-widget-bubble-color--lighter.woot--close::after {
-  background-color: var(--s-700);
-}
-
-.woot--close::before {
-  transform: rotate(45deg);
-}
-
-.woot--close::after {
-  transform: rotate(-45deg);
 }
 
 .woot--hide {
@@ -281,8 +275,8 @@ export const SDK_CSS = `
 @media only screen and (min-width: 667px) {
   .woot-widget-holder {
     border-radius: 16px;
-    bottom: 104px;
-    height: calc(90% - 64px - 20px);
+    bottom: 118px;
+    height: calc(90% - 78px - 20px);
     max-height: 640px !important;
     min-height: 250px !important;
     width: 400px !important;

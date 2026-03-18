@@ -1,5 +1,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
 <body>
+<%= vite_client_tag %>
 </body>
 
 <%
@@ -11,7 +12,8 @@
   )
 
 %>
-<script>
+<script type="module">
+import "<%= vite_asset_path 'entrypoints/sdk.js' %>";
 
 window.chatwootSettings = {
   hideMessageBubble: false,
@@ -26,19 +28,10 @@ window.chatwootSettings = {
   darkMode: '<%= @dark_mode %>',
 };
 
-(function(d,t) {
-  var BASE_URL = '';
-  var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
-  g.src= BASE_URL + "/packs/js/sdk.js";
-  g.async = true;
-  s.parentNode.insertBefore(g,s);
-  g.onload=function(){
-    window.chatwootSDK.run({
-      websiteToken: '<%= @web_widget.website_token %>',
-      baseUrl: BASE_URL
-    })
-  }
-})(document,"script");
+window.chatwootSDK.run({
+  websiteToken: '<%= @web_widget.website_token %>',
+  baseUrl: '',
+});
 
 window.addEventListener('chatwoot:ready', function() {
   console.log('chatwoot:ready', window.$chatwoot);
