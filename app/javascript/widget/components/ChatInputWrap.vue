@@ -128,7 +128,7 @@ export default {
 
 <template>
   <div
-    class="items-center flex px-3 transition-all duration-200 bg-white border border-[#d6dae0]"
+    class="items-center flex min-h-[48px] px-3 transition-all duration-200 bg-white border border-[#d6dae0]"
     :class="{
       'border-[var(--widget-color,#00b8ff)]': isFocused,
     }"
@@ -138,6 +138,7 @@ export default {
       id="chat-input"
       ref="chatInput"
       v-model="userInput"
+      :min-height="3"
       :rows="1"
       :aria-label="$t('CHAT_PLACEHOLDER')"
       :placeholder="$t('CHAT_PLACEHOLDER')"
@@ -189,6 +190,6 @@ export default {
 }
 
 .user-message-input {
-  @apply border-none outline-none w-full placeholder:text-[#6b83af] resize-none min-h-8 max-h-60 py-3 px-0 my-0 bg-white text-[#01022a] text-base leading-6 transition-all duration-200;
+  @apply border-none outline-none w-full placeholder:text-[#6b83af] resize-none min-h-[48px] max-h-60 py-3 px-0 my-0 bg-white text-[#01022a] text-base leading-6 transition-all duration-200;
 }
 </style>

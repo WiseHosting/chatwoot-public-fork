@@ -53,7 +53,7 @@ export default {
           />
 
           <button
-            class="mt-5 flex items-center justify-center w-full h-[52px] gap-2 text-[16px] font-semibold text-[#074294] bg-[radial-gradient(circle_at_50%_80%,#00b8ff_0%,#098ff2_60%,#1266e5_100%)] shadow-[0_7px_0_0_#074294]"
+            class="mt-5 flex items-center justify-center w-full h-[52px] gap-2 text-[16px] font-semibold text-[#074294] bg-[radial-gradient(circle_at_50%_80%,#24c8ff_0%,#14abff_58%,#237cf0_100%)] shadow-[0_7px_0_0_#0d4aa0]"
             @click="startConversation"
           >
             <span>
